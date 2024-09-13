@@ -391,7 +391,7 @@ function testMintSuccess() public {
         liquidity: 1517882343751509868544,
         currentSqrtP: 5602277097478614198912276234240,
         shouldTransferInCallback: true,
-        mintLiqudity: true
+        mintLiquidity: true
     });
 ```
 1. We're planning to deposit 1 ETH and 5000 USDC into the pool.
@@ -416,7 +416,9 @@ function setupTestCase(TestCaseParams memory params)
         params.currentTick
     );
 
-    if (params.mintLiqudity) {
+    shouldTransferInCallback = params.shouldTransferInCallback;
+
+    if (params.mintLiquidity) {
         (poolBalance0, poolBalance1) = pool.mint(
             address(this),
             params.lowerTick,
@@ -425,7 +427,6 @@ function setupTestCase(TestCaseParams memory params)
         );
     }
 
-    shouldTransferInCallback = params.shouldTransferInCallback;
 }
 ```
 In this function, we're minting tokens and deploying a pool. Also, when the `mintLiquidity` flag is set, we mint liquidity in the pool. In the end, we're setting the `shouldTransferInCallback` flag for it to be read in the mint callback:
